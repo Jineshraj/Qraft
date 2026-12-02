@@ -19,6 +19,7 @@ import {
 } from "./AppControls";
 import { PRESETS, FRAMES, SIZES, STEPS } from "../constants/appConfig";
 import { styles as s } from "../styles/appStyles";
+import "../styles/studio.css";
 
 // Root app orchestrator: state, handlers, layout, and step panels.
 export default function QraftStudio({ defaultValue, value, onChange }) {
@@ -200,7 +201,7 @@ export default function QraftStudio({ defaultValue, value, onChange }) {
     : s.stepBtn;
 
   return (
-    <div style={rootStyle}>
+    <div className="qraft-studio" style={rootStyle}>
       {/* Top navigation */}
       <TopBar
         step={step}

@@ -51,7 +51,7 @@ export const styles = {
   formScroll: { flex: 1, overflowY: 'auto', padding: '0' },
 
   // Step panels
-  stepPanel: { padding: '28px 28px 40px', animation: 'fadeUp 0.25s ease' },
+  stepPanel: { padding: '28px 28px 40px', animation: 'qraft-fadeUp 0.25s ease' },
   stepHeader: { marginBottom: 28 },
   stepTitle: { fontSize: 22, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--text)', marginBottom: 5 },
   stepSub: { fontSize: 13, color: 'var(--text-3)', lineHeight: 1.5 },
@@ -69,7 +69,7 @@ export const styles = {
   },
   upiPillDot: {
     width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)',
-    flexShrink: 0, marginTop: 3, animation: 'pulse-ring 2s infinite',
+    flexShrink: 0, marginTop: 3, animation: 'qraft-pulse-ring 2s infinite',
   },
 
   // Logo upload area
@@ -146,7 +146,7 @@ export const styles = {
   // Preview header
   previewTopRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
   previewLabel: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em', textTransform: 'uppercase' },
-  liveDot: { width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)', animation: 'pulse-ring 2s infinite' },
+  liveDot: { width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)', animation: 'qraft-pulse-ring 2s infinite' },
   expandBtn: {
     fontSize: 12, color: 'var(--text-3)', background: 'var(--bg-3)',
     border: '1px solid var(--border)', borderRadius: 8, padding: '4px 12px',

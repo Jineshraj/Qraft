@@ -1,6 +1,3 @@
-// Base styles for widget/studio (emitted to dist/style.css in library build).
-import './index.css'
-
 // 1. Export the full Studio Wizard (named export for tree-shaking)
 export { default as QraftStudio } from "./components/QraftStudio";
 
