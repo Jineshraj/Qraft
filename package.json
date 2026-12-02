@@ -1,6 +1,6 @@
 {
   "name": "qraft-upi-qr",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Qraft - UPI QR & label generator for React",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -34,11 +34,11 @@
   "dependencies": {
     "html2canvas": "^1.4.1",
     "qrcode": "^1.5.3",
-    "qrcode.react": "^3.1.0"
+    "qrcode.react": "^4.2.0"
   },
   "peerDependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.1",

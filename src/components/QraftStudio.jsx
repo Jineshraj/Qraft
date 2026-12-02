@@ -54,7 +54,7 @@ export default function QraftStudio({ defaultValue, value, onChange }) {
   const [isMobile, setIsMobile] = useState(false);
   const [isNarrow, setIsNarrow] = useState(false);
   // Hidden file input for logo upload.
-  const logoRef = useRef();
+  const logoRef = useRef(null);
 
   // Track viewport width to adjust layout and spacing on mobile.
   useEffect(() => {
