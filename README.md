@@ -184,10 +184,32 @@ export default function Demo() {
 
 Beyond the React components, we export pure Javascript functions giving you absolute control:
 
-### 1. Payment Link Generation
-- **`generateUPIString({ upiId, payee, amount, note })`**: Returns a raw `upi://pay?...` deep link.
-- **`buildUPIString(state)`**: Similar to above but handles default sanitization.
-- **`generateQRDataURL(upiString)`**: Generates a standard Base64 QR code image string from a UPI link.
+### 1. Payment Link & Headless QR Generation
+- **`buildUPIString({ upiId, payee, amount, note })`**: Returns a raw `upi://pay?pa=...&am=<2dp>&cu=INR` deep link.
+- **`generateUPIString({ upiId, payee, amount, note })`**: Alias of `buildUPIString`.
+- **`generateQRDataURL(input, options)`**: Generates a PNG data URL (`data:image/png;base64,...`) from a UPI string or `{ upiId, payee, amount, note }` object. Supports `{ width, margin, colorDark, colorLight, errorCorrectionLevel }`.
+
+```jsx
+import { useEffect, useState } from 'react';
+import { buildUPIString, generateQRDataURL } from 'qraft-upi-qr';
+
+export function HeadlessUPIPay({ upiId, payee, amount, note }) {
+  const [qrDataUrl, setQrDataUrl] = useState('');
+  const upiUrl = buildUPIString({ upiId, payee, amount, note });
+
+  useEffect(() => {
+    generateQRDataURL(upiUrl, { width: 256, margin: 1 }).then(setQrDataUrl);
+  }, [upiUrl]);
+
+  return (
+    <div>
+      {qrDataUrl && <img src={qrDataUrl} alt="Scan to pay via UPI" />}
+      {/* Optional mobile deep-link button (best on mobile browsers) */}
+      <a href={upiUrl}>Open UPI App</a>
+    </div>
+  );
+}
+```
 
 ### 2. State Encoding (For URL sharing)
 - **`encodeShareParams(state)`**: Compresses your configuration state into a short URL string.
